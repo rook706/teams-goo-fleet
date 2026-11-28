@@ -6,8 +6,8 @@ Teams Goo Fleet Server | سيرفر متابعة النسخ (بموافقة ال
 
 التثبيت:   pip install fastapi uvicorn python-multipart
 التشغيل:
-    set TG_ADMIN_PASSWORD=rakansatrook2222@
-    set TG_INVITE_CODE=19841977
+    set TG_ADMIN_PASSWORD=
+    set TG_INVITE_CODE=
 للنشر: انظر DEPLOY.md (متغيرات: TG_HOST=0.0.0.0  TG_TRUST_PROXY=1  TG_DB=/data/fleet.db)
     python fleet_server.py          (أو: uvicorn fleet_server:app --host 0.0.0.0 --port 8000)
 
