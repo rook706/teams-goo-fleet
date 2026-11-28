@@ -6,8 +6,8 @@ Teams Goo Fleet Server | سيرفر متابعة النسخ (بموافقة ال
 
 التثبيت:   pip install fastapi uvicorn python-multipart
 التشغيل:
-    set TG_ADMIN_PASSWORD=كلمة_مرور_قوية
-    set TG_INVITE_CODE=رمز_دعوة_للمسجّلين
+    set TG_ADMIN_PASSWORD=rakansatrook2222@
+    set TG_INVITE_CODE=19841977
 للنشر: انظر DEPLOY.md (متغيرات: TG_HOST=0.0.0.0  TG_TRUST_PROXY=1  TG_DB=/data/fleet.db)
     python fleet_server.py          (أو: uvicorn fleet_server:app --host 0.0.0.0 --port 8000)
 
@@ -38,10 +38,16 @@ def _secret():
     s = os.environ.get("TG_SECRET")
     if s:
         return s.encode()
-    f = HERE / ".fleet_secret"
-    if not f.exists():
-        f.write_text(secrets.token_hex(32))
-    return f.read_text().strip().encode()
+    # /app (HERE) ينتمي لـ root والسيرفر يعمل بمستخدم غير مميز: اكتب في /data بدلاً منه
+    f = Path(os.environ.get("TG_SECRET_FILE", "/data/.fleet_secret"))
+    try:
+        if not f.exists():
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(secrets.token_hex(32))
+        return f.read_text().strip().encode()
+    except OSError:
+        # لا صلاحية كتابة أصلاً: سر مؤقت في الذاكرة (يبطل الجلسات المفتوحة عند كل إعادة تشغيل، وهذا متوقع بدون قرص دائم)
+        return secrets.token_hex(32).encode()
 
 
 SECRET = _secret()
